@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f0eb">
+  <meta name="description" content="A little invitation to celebrate Ellie's twentieth birthday.">
+  <title>bday invitation</title>
+  <meta property="og:title" content="bday invitation">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #f8f0eb;
+      --ink: #382a2b;
+      --muted: #927d78;
+      --rose: #bb737c;
+      --rose-dark: #a85f6c;
+      --line: #e6d8d1;
+      --card: #fffaf6;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh; margin: 0; padding: 32px 20px;
+      display: grid; place-items: center; overflow-x: hidden;
+      color: var(--ink); background-color: var(--paper);
+      background-image: radial-gradient(#c8a99d30 .8px, transparent .8px);
+      background-size: 7px 7px;
+      font-family: "DM Sans", sans-serif;
+    }
+    .invitation {
+      position: relative; isolation: isolate; width: min(100%, 690px);
+      padding: clamp(36px, 8vw, 76px) clamp(22px, 8vw, 76px) 38px;
+      text-align: center; background: var(--card); border: 1px solid #eadbd4;
+      box-shadow: 0 18px 65px #68483a12;
+    }
+    .corner {
+      position: absolute; width: 17px; height: 17px; border: 1px solid #c89191;
+      background: var(--card); transform: rotate(45deg); pointer-events: none;
+    }
+    .corner::after { content: ""; position: absolute; inset: 3px; border: 1px solid #ead6cf; }
+    .corner-tl { top: -9px; left: -9px; }
+    .corner-tr { top: -9px; right: -9px; }
+    .corner-bl { bottom: -9px; left: -9px; }
+    .corner-br { right: -9px; bottom: -9px; }
+    .eyebrow, .edition, .footer { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; }
+    .eyebrow { color: var(--rose-dark); font-weight: 700; }
+    h1 {
+      margin: 19px 0 0; font: 500 clamp(47px, 10vw, 78px)/.99 "Playfair Display", Georgia, serif;
+      letter-spacing: -.055em;
+    }
+    .edition { margin-top: 15px; color: var(--muted); }
+    .ornament { width: 46px; height: 1px; margin: 28px auto 25px; background: #d8b9b1; }
+    h2 { margin: 0; font: 500 clamp(23px, 5vw, 31px)/1.28 "Playfair Display", Georgia, serif; }
+    .prompt { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+    .details {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px;
+      margin: 31px 0 28px; padding: 19px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .detail-label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; }
+    .detail-value { font: 500 15px/1.35 "Playfair Display", Georgia, serif; }
+    .rsvp-label { margin: 0 0 14px; font: italic 15px "Playfair Display", Georgia, serif; color: #705959; }
+    .button-stage {
+      position: relative; width: min(100%, 430px); height: 166px; margin: 0 auto;
+    }
+    .button-stage button {
+      min-width: 124px; padding: 13px 22px; border: 1px solid var(--rose);
+      border-radius: 2px; font: 600 11px "DM Sans", sans-serif; letter-spacing: .15em;
+      cursor: pointer; transition: background .2s, color .2s, transform .18s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    #yes { width: 190px; color: white; background: var(--rose); z-index: 1; }
+    #yes:hover { background: var(--rose-dark); transform: translateY(calc(-50% - 2px)); }
+    #no { width: 124px; height: 44px; color: var(--rose-dark); background: transparent; white-space: nowrap; }
+    #no:hover { background: #f8eef0; }
+    #yes, #no { position: absolute; top: 50%; transform: translateY(-50%); }
+    #yes { left: 0; }
+    #no { left: auto; right: 0; }
+    .button-stage.accepted #yes { left: 50%; transform: translate(-50%, -50%); }
+    .button-stage.accepted #yes:hover { transform: translate(-50%, -50%); }
+    .button-stage #no { transition: background .2s; }
+    .roaming-layer { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+    #no.roaming { position: absolute; pointer-events: auto; transition: left .18s ease, top .18s ease, background .2s; }
+    .confetti-canvas { position: fixed; inset: 0; z-index: 20; width: 100vw; height: 100vh; pointer-events: none; }
+    .response { min-height: 30px; margin: 8px 0 0; color: var(--rose-dark); font: italic 20px/1.35 "Playfair Display", Georgia, serif; }
+    .footer { margin: 25px 0 0; color: #a18f88; font-size: 8px; letter-spacing: .2em; }
+    @media (max-width: 520px) {
+      body { padding: 22px 15px; }
+      .details { gap: 7px; }
+      .detail-value { font-size: 13px; }
+      .button-stage { height: 150px; }
+      .button-stage button { min-width: 104px; padding-inline: 10px; }
+      #no { width: 104px; height: 42px; }
+      #yes { width: 132px; min-width: 132px; font-size: 9px; letter-spacing: .1em; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <main class="invitation" aria-labelledby="title">
+    <span class="corner corner-tl" aria-hidden="true"></span><span class="corner corner-tr" aria-hidden="true"></span><span class="corner corner-bl" aria-hidden="true"></span><span class="corner corner-br" aria-hidden="true"></span>
+    <div class="eyebrow">A little something to celebrate</div>
+    <h1 id="title">ellie</h1>
+    <div class="edition">volume 20&nbsp; · &nbsp;the birthday issue</div>
+    <div class="ornament" aria-hidden="true"></div>
+    <h2>Will you come?</h2>
+    <section class="details" aria-label="Party details">
+      <div><span class="detail-label">When</span><span class="detail-value" data-event="date">Date to come</span></div>
+      <div><span class="detail-label">The time</span><span class="detail-value" data-event="time">Time to come</span></div>
+      <div><span class="detail-label">Where</span><span class="detail-value" data-event="venue">Venue to come</span></div>
+    </section>
+    <p class="rsvp-label">Save your spot, darling</p>
+    <div class="button-stage" id="button-stage">
+      <button id="yes" type="button">YES, I'LL BE THERE ♡</button>
+      <button id="no" type="button" aria-label="No (try and catch it)">NO</button>
+    </div>
+    <div class="roaming-layer" id="roaming-layer" aria-hidden="false"></div>
+    <p class="response" id="response" aria-live="polite"></p>
+  </main>
+  <script>
+    /* Edit these values to personalize the invitation. Keep RSVP as an email address
+       to open the guest's mail app when they tap Yes, or leave it blank. */
+    const eventDetails = {
+      title: "ellie",
+      date: "20 December",
+      time: "4:00 PM",
+      venue: "Pingwin Premium",
+      rsvpEmail: ""
+    };
+    document.querySelector("#title").textContent = eventDetails.title;
+    for (const key of ["date", "time", "venue"]) {
+      document.querySelector(`[data-event="${key}"]`).textContent = eventDetails[key];
+    }
+
+    const roamingLayer = document.querySelector("#roaming-layer");
+    const noButton = document.querySelector("#no");
+    const response = document.querySelector("#response");
+    const yesButton = document.querySelector("#yes");
+    const dodgeSpots = [
+      { x: 0.75, y: 0.16 }, { x: 0.83, y: 0.32 }, { x: 0.20, y: 0.19 },
+      { x: 0.54, y: 0.84 }, { x: 0.29, y: 0.37 }, { x: 0.60, y: 0.53 },
+      { x: 0.85, y: 0.83 }, { x: 0.21, y: 0.84 }, { x: 0.84, y: 0.59 },
+      { x: 0.81, y: 0.15 }
+    ];
+    let dodgeCount = 0;
+    let moveQueued = false;
+
+    function dodge() {
+      if (!noButton.classList.contains("roaming")) roamingLayer.appendChild(noButton);
+      noButton.classList.add("roaming");
+      const cardRect = roamingLayer.getBoundingClientRect();
+      const buttonRect = noButton.getBoundingClientRect();
+      const spot = dodgeSpots[dodgeCount % dodgeSpots.length];
+      dodgeCount++;
+      const margin = 12;
+      const maxX = Math.max(margin, cardRect.width - buttonRect.width - margin);
+      const maxY = Math.max(margin, cardRect.height - buttonRect.height - margin);
+      const x = Math.min(maxX, Math.max(margin, spot.x * cardRect.width - buttonRect.width / 2));
+      const y = Math.min(maxY, Math.max(margin, spot.y * cardRect.height - buttonRect.height / 2));
+      noButton.style.right = "auto";
+      noButton.style.left = `${x}px`;
+      noButton.style.top = `${y}px`;
+      noButton.style.transform = "translate(0, 0)";
+    }
+
+    function handleDodge() {
+      if (moveQueued) return;
+      moveQueued = true;
+      dodge();
+      requestAnimationFrame(() => { moveQueued = false; });
+    }
+
+    noButton.addEventListener("pointerenter", event => {
+      if (event.pointerType === "mouse" || event.pointerType === "pen") handleDodge();
+    });
+    noButton.addEventListener("pointerdown", event => {
+      if (event.pointerType === "touch") { event.preventDefault(); handleDodge(); }
+    });
+    noButton.addEventListener("focus", handleDodge);
+
+    yesButton.addEventListener("click", () => {
+      document.querySelector("#button-stage").classList.add("accepted");
+      response.textContent = "Yay! It's going to be so lovely ♡";
+      yesButton.textContent = "COUNT ME IN ♡";
+      noButton.hidden = true;
+      celebrate();
+      if (eventDetails.rsvpEmail) {
+        const subject = encodeURIComponent("I'm coming to Ellie's birthday!");
+        window.location.href = `mailto:${eventDetails.rsvpEmail}?subject=${subject}`;
+      }
+    });
+
+    function celebrate() {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      const canvas = document.createElement("canvas");
+      canvas.className = "confetti-canvas";
+      canvas.setAttribute("aria-hidden", "true");
+      document.body.appendChild(canvas);
+      const context = canvas.getContext("2d");
+      const colors = ["#bb737c", "#d9a5a4", "#e8cbbd", "#cda98b", "#f2d8d4", "#927d78"];
+      const pieces = Array.from({ length: 150 }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: -Math.random() * window.innerHeight * 0.55 - 12,
+        width: Math.random() * 7 + 4,
+        height: Math.random() * 9 + 6,
+        speedX: Math.random() * 2.8 - 1.4,
+        speedY: Math.random() * 3.2 + 2.1,
+        rotation: Math.random() * Math.PI,
+        spin: Math.random() * 0.12 - 0.06,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * pixelRatio;
+      canvas.height = window.innerHeight * pixelRatio;
+      context.scale(pixelRatio, pixelRatio);
+      const startedAt = performance.now();
+
+      function fall(now) {
+        const elapsed = now - startedAt;
+        context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (const piece of pieces) {
+          piece.x += piece.speedX;
+          piece.y += piece.speedY;
+          piece.rotation += piece.spin;
+          context.save();
+          context.translate(piece.x, piece.y);
+          context.rotate(piece.rotation);
+          context.fillStyle = piece.color;
+          context.fillRect(-piece.width / 2, -piece.height / 2, piece.width, piece.height);
+          context.restore();
+        }
+        if (elapsed < 4200) requestAnimationFrame(fall);
+        else canvas.remove();
+      }
+      requestAnimationFrame(fall);
+    }
+  </script>
+</body>
+</html>
